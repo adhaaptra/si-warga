@@ -4,6 +4,7 @@ import { Lock } from "lucide-react";
 import { kembalikanData } from "./aksi";
 import { FormMasuk } from "./FormMasuk";
 import type { JenisSpanduk } from "@/components/ui/Spanduk";
+import { Logo } from "@/components/ui/Logo";
 import { Tombol } from "@/components/ui/Tombol";
 import { beranda, penggunaAktif } from "@/lib/akses";
 
@@ -52,8 +53,11 @@ function PanelMerek() {
   return (
     <aside className="flex flex-col justify-between bg-hijau-buku px-[20px] pt-[24px] pb-[20px] text-teks-terang-2 lebar:w-[600px] lebar:max-w-[42%] lebar:p-[64px]">
       <div>
-        <p className="teks-h1 text-teks-terang">SI Warga</p>
-        <p className="mt-[8px]">
+        <div className="flex items-center gap-[14px]">
+          <Logo ukuran={40} />
+          <p className="teks-h1 text-teks-terang">SI Warga</p>
+        </div>
+        <p className="mt-[12px]">
           Buku induk warga RT 07/RW 04
           <br />
           Desa Mekar Harmoni (fiktif)

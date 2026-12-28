@@ -27,6 +27,9 @@
   --color-tolak-muda: #f7e1df;
   --color-nonaktif: #6b7470;
   --color-nonaktif-muda: #ecefec;
+  /* khusus logo: jendela yang menyala */
+  --color-lampu: #f3c969;
+  --color-lampu-tua: #e0a23a;
 
   /* tabel: di bawahnya tabel menjadi kartu. lebar: mulai di sini memakai menu samping. */
   --breakpoint-*: initial;

@@ -36,7 +36,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 export const config = {
   matcher: [
     {
-      source: "/((?!_next/static|_next/image|favicon.ico).*)",
+      source: "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png).*)",
       // Prefetch bukan aktivitas pengguna. Next menghapus penandanya sebelum proxy berjalan,
       // jadi penyaringannya harus di sini.
       missing: [
