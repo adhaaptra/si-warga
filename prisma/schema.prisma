@@ -1,0 +1,119 @@
+// Enam tabel sesuai ERD laporan (bagian 3 PROMPT.md). Tidak ada tabel atau kolom lain.
+// SQLite tidak punya CHAR(n) dan ENUM: panjang dan pilihan nilai ditegakkan validasi server
+// dengan daftar di lib/konstanta.ts. ID diisi aplikasi (max + 1), bukan autoincrement.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../lib/prisma"
+  moduleFormat = "cjs" // supaya bisa dimuat Next, tsx, dan Playwright sekaligus
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model kartu_keluarga {
+  id_kk       Int      @id
+  no_kk       String   @unique
+  alamat      String
+  nomor_rumah String
+  status_kk   String
+  dibuat_pada DateTime
+
+  warga warga[]
+}
+
+model warga {
+  id_warga          Int      @id
+  id_kk             Int
+  nik               String?  @unique
+  nama_lengkap      String
+  jenis_kelamin     String
+  tempat_lahir      String
+  tanggal_lahir     DateTime
+  status_perkawinan String
+  hubungan_keluarga String
+  pekerjaan         String?
+  no_hp             String?
+  status_warga      String
+  dibuat_pada       DateTime
+
+  kartu_keluarga kartu_keluarga        @relation(fields: [id_kk], references: [id_kk], onDelete: Restrict)
+  mutasi         mutasi[]
+  pengajuan      pengajuan_perbaikan[]
+  pengguna       pengguna?
+
+  @@index([id_kk])
+}
+
+model mutasi {
+  id_mutasi          Int       @id
+  id_warga           Int
+  id_pencatat        Int
+  id_verifikator     Int?
+  jenis_mutasi       String
+  tanggal_peristiwa  DateTime
+  keterangan         String
+  status_verifikasi  String
+  catatan_verifikasi String?
+  dibuat_pada        DateTime
+  diverifikasi_pada  DateTime?
+
+  warga       warga     @relation(fields: [id_warga], references: [id_warga], onDelete: Restrict)
+  pencatat    pengguna  @relation("mutasi_pencatat", fields: [id_pencatat], references: [id_pengguna], onDelete: Restrict)
+  verifikator pengguna? @relation("mutasi_verifikator", fields: [id_verifikator], references: [id_pengguna], onDelete: Restrict)
+
+  @@index([id_warga])
+}
+
+model pengajuan_perbaikan {
+  id_pengajuan     Int       @id
+  id_warga         Int
+  id_pengaju       Int
+  id_pemroses      Int?
+  kolom_data       String
+  nilai_lama       String
+  nilai_usulan     String
+  alasan           String
+  status_pengajuan String
+  catatan_proses   String?
+  diajukan_pada    DateTime
+  tenggat_pada     DateTime
+  diproses_pada    DateTime?
+
+  warga    warga     @relation(fields: [id_warga], references: [id_warga], onDelete: Restrict)
+  pengaju  pengguna  @relation("pengajuan_pengaju", fields: [id_pengaju], references: [id_pengguna], onDelete: Restrict)
+  pemroses pengguna? @relation("pengajuan_pemroses", fields: [id_pemroses], references: [id_pengguna], onDelete: Restrict)
+
+  @@index([id_warga])
+}
+
+model pengguna {
+  id_pengguna    Int       @id
+  id_warga       Int       @unique
+  username       String    @unique
+  password_hash  String
+  peran          String
+  status_akun    String
+  gagal_login    Int
+  dikunci_sampai DateTime?
+  dibuat_pada    DateTime
+
+  warga              warga                 @relation(fields: [id_warga], references: [id_warga], onDelete: Restrict)
+  mutasi_dicatat     mutasi[]              @relation("mutasi_pencatat")
+  mutasi_diputuskan  mutasi[]              @relation("mutasi_verifikator")
+  pengajuan_dikirim  pengajuan_perbaikan[] @relation("pengajuan_pengaju")
+  pengajuan_diproses pengajuan_perbaikan[] @relation("pengajuan_pemroses")
+  log                log_aktivitas[]
+}
+
+model log_aktivitas {
+  id_log      BigInt   @id
+  id_pengguna Int
+  aksi        String
+  entitas     String
+  id_entitas  Int
+  waktu       DateTime
+
+  pengguna pengguna @relation(fields: [id_pengguna], references: [id_pengguna], onDelete: Restrict)
+}

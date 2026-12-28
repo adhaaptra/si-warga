@@ -1,0 +1,366 @@
+{
+  "putaran": 3,
+  "dijalankan": "2026-12-28T09:06:13.130Z",
+  "durasi_detik": 57,
+  "peramban": "Chromium (Playwright 1.58.2)",
+  "node": "v24.15.0",
+  "jumlah": 35,
+  "lulus": 35,
+  "gagal": 0,
+  "uji_tambahan": {
+    "jumlah": 27,
+    "gagal": []
+  },
+  "hasil": [
+    {
+      "id": "TC-01",
+      "kebutuhan": "FR-01",
+      "jenis": "Normal",
+      "skenario": "Sekretaris RT masuk dengan nama pengguna dan kata sandi yang benar",
+      "harapan": "Dasbor terbuka dengan menu Sekretaris RT dan login tercatat di log",
+      "aktual": "Halaman \"Dasbor\" terbuka; menu: Dasbor, Data KK, Data Warga, Mutasi, Pengajuan Perbaikan, Laporan; log terakhir: Login oleh id_pengguna 2",
+      "status": "Lulus",
+      "durasi_ms": 1130
+    },
+    {
+      "id": "TC-02",
+      "kebutuhan": "FR-01",
+      "jenis": "Input tidak valid",
+      "skenario": "Masuk dengan kata sandi salah",
+      "harapan": "Akses ditolak dengan pesan umum yang tidak menyebut kolom yang keliru",
+      "aktual": "Sandi salah: \"Nama pengguna atau kata sandi salah.\"; nama pengguna tidak terdaftar: \"Nama pengguna atau kata sandi salah.\"; tetap di halaman login",
+      "status": "Lulus",
+      "durasi_ms": 1005
+    },
+    {
+      "id": "TC-03",
+      "kebutuhan": "FR-02",
+      "jenis": "Normal",
+      "skenario": "Ketua RT menambah akun untuk Reza Wijaya (peran Warga), lalu akun baru dipakai masuk",
+      "harapan": "Akun tersimpan berstatus Aktif dan dapat masuk ke Data KK Saya",
+      "aktual": "Akun reza.wijaya dibuat. Status akun Aktif, hash diawali $argon2id; login akun baru membuka \"Data KK Saya\"",
+      "status": "Lulus",
+      "durasi_ms": 3690
+    },
+    {
+      "id": "TC-04",
+      "kebutuhan": "FR-02",
+      "jenis": "Alternatif",
+      "skenario": "Ketua RT menonaktifkan akun budi.santoso, lalu Budi mencoba masuk dengan kata sandi benar",
+      "harapan": "Akun nonaktif tidak dapat masuk",
+      "aktual": "\"Akun budi.santoso sekarang Nonaktif.\" Percobaan masuk: \"Akun ini tidak aktif. Hubungi Ketua RT.\"",
+      "status": "Lulus",
+      "durasi_ms": 2958
+    },
+    {
+      "id": "TC-05",
+      "kebutuhan": "FR-02",
+      "jenis": "Normal",
+      "skenario": "Ketua RT mengatur ulang kata sandi dimas.pratama menjadi Dimas2027baru",
+      "harapan": "Kata sandi lama ditolak dan kata sandi baru diterima",
+      "aktual": "Sandi lama: \"Nama pengguna atau kata sandi salah.\"; sandi baru membuka \"Data KK Saya\"",
+      "status": "Lulus",
+      "durasi_ms": 3540
+    },
+    {
+      "id": "TC-06",
+      "kebutuhan": "FR-03",
+      "jenis": "Normal",
+      "skenario": "Sekretaris RT menambah KK 9900000000001151, Blok F No. 40",
+      "harapan": "KK tersimpan dan tampil pada daftar dengan nomor tersamar",
+      "aktual": "\"KK 9900********1151 ditambahkan.\" Daftar menampilkan 1 baris: 9900********1151 Blok F No. 40; jumlah KK 151",
+      "status": "Lulus",
+      "durasi_ms": 1735
+    },
+    {
+      "id": "TC-07",
+      "kebutuhan": "FR-03",
+      "jenis": "Input tidak valid",
+      "skenario": "Menyimpan KK dengan nomor 15 digit, lalu dengan nomor 9900000000001003 yang sudah terdaftar",
+      "harapan": "Kedua percobaan ditolak dengan pesan validasi dan tidak tersimpan",
+      "aktual": "Pesan 1: \"Nomor KK harus 16 digit angka.\"; pesan 2: \"Nomor KK sudah terdaftar.\"; jumlah KK tetap 150",
+      "status": "Lulus",
+      "durasi_ms": 1516
+    },
+    {
+      "id": "TC-08",
+      "kebutuhan": "FR-04",
+      "jenis": "Normal",
+      "skenario": "Sekretaris RT menambah data awal warga Lukman Hakim (NIK 9900000000000600) dengan semua kolom wajib terisi",
+      "harapan": "Data tersimpan berstatus Aktif dan tampil pada daftar",
+      "aktual": "\"Data Lukman Hakim tersimpan dan tampil pada daftar.\" Baris daftar: Lukman Hakim | 9900********0600 | 9900********1011 | Blok A No. 1 | L | Aktif; jumlah data warga 517",
+      "status": "Lulus",
+      "durasi_ms": 2387
+    },
+    {
+      "id": "TC-09",
+      "kebutuhan": "FR-04",
+      "jenis": "Input tidak valid",
+      "skenario": "Menyimpan data warga dengan NIK 15 digit dan nama lengkap kosong",
+      "harapan": "Kolom ditandai, pesan validasi muncul, dan data tidak tersimpan",
+      "aktual": "Kolom ditandai: f-nama, f-nik; pesan: \"NIK harus 16 digit angka.\" dan \"Nama lengkap wajib diisi.\"; fokus di f-nama; jumlah data tetap 516",
+      "status": "Lulus",
+      "durasi_ms": 2284
+    },
+    {
+      "id": "TC-10",
+      "kebutuhan": "FR-04",
+      "jenis": "Input tidak valid",
+      "skenario": "Menyimpan data warga dengan NIK 9900000000000007 yang sudah dipakai Dimas Pratama",
+      "harapan": "Sistem menolak NIK ganda dan data tidak tersimpan",
+      "aktual": "Pesan: \"NIK sudah terdaftar pada data warga lain.\"; jumlah data tetap 516",
+      "status": "Lulus",
+      "durasi_ms": 2102
+    },
+    {
+      "id": "TC-11",
+      "kebutuhan": "FR-05",
+      "jenis": "Normal",
+      "skenario": "Mencari \"Dimas\", NIK 9900000000000006, nomor KK 9900000000001001, filter status Pindah, serta filter Menunggu + Perempuan",
+      "harapan": "Hanya data yang cocok yang tampil",
+      "aktual": "\"Dimas\": Dimas Pratama; NIK: Maya Lestari; nomor KK: Budi Santoso, Nadia Santoso, Raka Santoso, Sari Wulandari; Pindah: Andi Nugroho; Menunggu + P: Bayi Kirana, Rina Amelia",
+      "status": "Lulus",
+      "durasi_ms": 3155
+    },
+    {
+      "id": "TC-12",
+      "kebutuhan": "FR-05",
+      "jenis": "Alternatif",
+      "skenario": "Mencari kata kunci \"Zulkarnaen\" yang tidak ada pada data",
+      "harapan": "Muncul pesan data tidak ditemukan",
+      "aktual": "Pesan: \"Data tidak ditemukan.\"; tabel tidak ditampilkan",
+      "status": "Lulus",
+      "durasi_ms": 1771
+    },
+    {
+      "id": "TC-13",
+      "kebutuhan": "FR-06",
+      "jenis": "Normal",
+      "skenario": "Sekretaris RT mencatat mutasi lahir Kenzo Santoso (KK 9900000000001001) tanpa NIK, tanggal 20-12-2026",
+      "harapan": "Mutasi berstatus Diajukan, warga baru berstatus Menunggu, dan masuk antrean Ketua RT",
+      "aktual": "\"Mutasi lahir atas nama Kenzo Santoso tersimpan berstatus Diajukan dan masuk antrean Ketua RT.\" Status mutasi Diajukan, status warga Menunggu, NIK kosong, antrean Diajukan 3",
+      "status": "Lulus",
+      "durasi_ms": 1946
+    },
+    {
+      "id": "TC-14",
+      "kebutuhan": "FR-06",
+      "jenis": "Input tidak valid",
+      "skenario": "Mencatat mutasi pindah Agus Setiadi dengan tanggal 15-01-2027 (masa depan)",
+      "harapan": "Sistem menolak tanggal masa depan dan mutasi tidak tersimpan",
+      "aktual": "Pesan: \"Tanggal peristiwa tidak boleh di masa depan.\"; jumlah mutasi tetap 8",
+      "status": "Lulus",
+      "durasi_ms": 1642
+    },
+    {
+      "id": "TC-15",
+      "kebutuhan": "FR-07",
+      "jenis": "Normal",
+      "skenario": "Sekretaris RT mencatat mutasi pindah Agus Setiadi (26-12-2026), lalu Ketua RT menyetujuinya",
+      "harapan": "Status mutasi Disetujui dan status warga menjadi Pindah",
+      "aktual": "\"Mutasi pindah Agus Setiadi disetujui. Status warga menjadi Pindah.\" Mutasi Disetujui oleh id_pengguna 1, status warga Pindah",
+      "status": "Lulus",
+      "durasi_ms": 2442
+    },
+    {
+      "id": "TC-16",
+      "kebutuhan": "FR-07",
+      "jenis": "Input tidak valid",
+      "skenario": "Ketua RT memilih Tolak pada mutasi datang Rina Amelia tanpa mengisi catatan",
+      "harapan": "Tindakan ditolak sistem dan status tetap Diajukan",
+      "aktual": "Pesan: \"Catatan wajib diisi jika mutasi ditolak.\"; status mutasi Diajukan",
+      "status": "Lulus",
+      "durasi_ms": 1532
+    },
+    {
+      "id": "TC-17",
+      "kebutuhan": "FR-07",
+      "jenis": "Alternatif",
+      "skenario": "Ketua RT menolak mutasi Rina Amelia dengan catatan, lalu Sekretaris RT mengajukan ulang dengan tanggal datang 03-11-2026",
+      "harapan": "Mutasi lama Ditolak dan tetap tersimpan, warga tetap Menunggu, mutasi baru berstatus Diajukan",
+      "aktual": "\"Mutasi datang Rina Amelia ditolak. Status warga tetap Menunggu.\" Riwayat mutasi Rina: #8 Ditolak (2026-11-01), #9 Diajukan (2026-11-03); status warga Menunggu",
+      "status": "Lulus",
+      "durasi_ms": 2530
+    },
+    {
+      "id": "TC-18",
+      "kebutuhan": "FR-08",
+      "jenis": "Normal",
+      "skenario": "Membuka laporan Oktober 2026 dan membandingkannya dengan perhitungan manual dari data uji",
+      "harapan": "Angka laporan sama dengan perhitungan manual; mutasi Diajukan (Bayi Kirana) tidak dihitung",
+      "aktual": "Laporan: awal 510, lahir +1, datang +3, meninggal −1, pindah −1, akhir 512, L 261, P 251, usia 137/318/57, KK 148. Perhitungan manual sama untuk 12 angka",
+      "status": "Lulus",
+      "durasi_ms": 1052
+    },
+    {
+      "id": "TC-19",
+      "kebutuhan": "FR-08",
+      "jenis": "Normal",
+      "skenario": "Mengunduh laporan Oktober 2026 dalam format PDF",
+      "harapan": "Berkas PDF terunduh, angkanya sama dengan layar, dan tidak memuat NIK atau nomor KK",
+      "aktual": "Berkas laporan-rt07-2026-10.pdf (8211 byte); warga akhir bulan 512; 12 angka sama dengan layar; tidak ada angka 16 digit maupun awalan 9900",
+      "status": "Lulus",
+      "durasi_ms": 1770
+    },
+    {
+      "id": "TC-20",
+      "kebutuhan": "FR-08",
+      "jenis": "Alternatif",
+      "skenario": "Membuka laporan November 2026 yang tidak memiliki mutasi disetujui, lalu memeriksa pilihan bulan",
+      "harapan": "Laporan tetap tampil dengan mutasi bernilai nol; bulan setelah bulan berjalan tidak tersedia",
+      "aktual": "November: Warga awal bulan 512, Lahir 0, Datang 0, Meninggal 0, Pindah 0, Warga akhir bulan 512; pilihan bulan: Oktober 2026, November 2026, Desember 2026",
+      "status": "Lulus",
+      "durasi_ms": 1151
+    },
+    {
+      "id": "TC-21",
+      "kebutuhan": "FR-09",
+      "jenis": "Normal",
+      "skenario": "Dimas Pratama (Warga) membuka Data KK Saya",
+      "harapan": "Hanya anggota KK sendiri yang tampil; NIK anggota lain tersamar",
+      "aktual": "Baris: Maya Lestari 9900********0006; Dimas Pratama 9900000000000007",
+      "status": "Lulus",
+      "durasi_ms": 954
+    },
+    {
+      "id": "TC-22",
+      "kebutuhan": "FR-10",
+      "jenis": "Normal",
+      "skenario": "Dimas mengajukan perbaikan pekerjaan dirinya menjadi Wiraswasta beserta alasan",
+      "harapan": "Pengajuan berstatus Diajukan dengan tenggat 3 x 24 jam; data asli belum berubah",
+      "aktual": "Status Diajukan, diajukan 2026-12-28T02:12:00.726Z, tenggat 2026-12-31T02:12:00.726Z (72 jam); pekerjaan di data warga tetap \"Pegawai swasta\"",
+      "status": "Lulus",
+      "durasi_ms": 1114
+    },
+    {
+      "id": "TC-23",
+      "kebutuhan": "FR-10",
+      "jenis": "Input tidak valid",
+      "skenario": "Dimas mengirim pengajuan perbaikan dengan alasan kosong",
+      "harapan": "Muncul validasi dan pengajuan tidak tersimpan",
+      "aktual": "Pesan: \"Alasan wajib diisi.\"; jumlah pengajuan tetap 1",
+      "status": "Lulus",
+      "durasi_ms": 1079
+    },
+    {
+      "id": "TC-24",
+      "kebutuhan": "FR-10, NFR-01",
+      "jenis": "Alternatif",
+      "skenario": "Nilai pilihan anggota diubah lewat alat pengembang menjadi Budi Santoso (KK lain), lalu formulir dikirim",
+      "harapan": "Sistem menolak akses dan pengajuan tidak tersimpan",
+      "aktual": "Pesan: \"Akses ditolak. Anda hanya dapat mengajukan perbaikan untuk anggota KK sendiri.\"; jumlah pengajuan tetap 1",
+      "status": "Lulus",
+      "durasi_ms": 1081
+    },
+    {
+      "id": "TC-25",
+      "kebutuhan": "FR-11",
+      "jenis": "Normal",
+      "skenario": "Sekretaris RT menyetujui pengajuan perbaikan pekerjaan Maya Lestari menjadi Pedagang, lalu Dimas memeriksa hasilnya",
+      "harapan": "Status Disetujui, data warga berubah, dan warga dapat melihat hasilnya",
+      "aktual": "\"Pengajuan disetujui dan data Maya Lestari diperbarui.\" Pekerjaan Maya di Data KK Saya: Pedagang; status yang dilihat warga: Disetujui",
+      "status": "Lulus",
+      "durasi_ms": 1613
+    },
+    {
+      "id": "TC-26",
+      "kebutuhan": "FR-11",
+      "jenis": "Input tidak valid",
+      "skenario": "Sekretaris RT menolak pengajuan tanpa catatan, lalu menolak dengan catatan",
+      "harapan": "Penolakan tanpa catatan ditolak sistem; penolakan dengan catatan berstatus Ditolak dan catatannya terlihat oleh warga",
+      "aktual": "Tanpa catatan: \"Catatan wajib diisi jika pengajuan ditolak.\" (status Diajukan); dengan catatan: warga melihat status Ditolak dan catatan \"Mohon datang membawa keterangan usaha dari kelurahan.\"",
+      "status": "Lulus",
+      "durasi_ms": 1795
+    },
+    {
+      "id": "TC-27",
+      "kebutuhan": "FR-12",
+      "jenis": "Normal",
+      "skenario": "Ketua RT membuka Log Aktivitas setelah masuk",
+      "harapan": "Log memuat waktu, pengguna, aksi, entitas, dan ID entitas tanpa NIK lengkap",
+      "aktual": "Kolom: Waktu, Pengguna, Aksi, Entitas, ID entitas; baris teratas: 28 Des 2026, 09.12 | ketua.rt07 (Ketua RT) | Login | PENGGUNA | 1; tidak ada angka 16 digit",
+      "status": "Lulus",
+      "durasi_ms": 2669
+    },
+    {
+      "id": "TC-28",
+      "kebutuhan": "NFR-01",
+      "jenis": "Hak akses",
+      "skenario": "Membuka setiap halaman di luar menu peran lewat URL langsung (21 kombinasi) dan membuka 12 halaman tanpa login",
+      "harapan": "Semua percobaan lintas peran ditolak; tanpa login selalu diarahkan ke halaman login",
+      "aktual": "21 dari 21 percobaan lintas peran ditolak; 15 dari 15 halaman sesuai peran tetap terbuka; 12 dari 12 halaman tanpa login diarahkan ke login",
+      "status": "Lulus",
+      "durasi_ms": 8659
+    },
+    {
+      "id": "TC-29",
+      "kebutuhan": "NFR-02",
+      "jenis": "Kinerja",
+      "skenario": "Data warga ditambah menjadi 1.000 baris dummy, lalu dilakukan 20 pencarian nama, NIK, dan nomor KK",
+      "harapan": "Minimal 19 dari 20 pencarian tampil paling lama 2 detik",
+      "aktual": "Jumlah data 1000; 20 dari 20 pencarian ≤ 2 detik; median 96 ms, terlama 103 ms",
+      "status": "Lulus",
+      "durasi_ms": 3097
+    },
+    {
+      "id": "TC-30",
+      "kebutuhan": "NFR-03",
+      "jenis": "Keamanan",
+      "skenario": "Memeriksa isi penyimpanan data setelah login dan setelah akun baru dibuat",
+      "harapan": "Semua kata sandi tersimpan sebagai hash Argon2id dan tidak ada kata sandi teks asli",
+      "aktual": "5 akun, semua hash berformat $argon2id$v=19$m=19456,t=2,p=1; kata sandi teks asli ditemukan: tidak ada",
+      "status": "Lulus",
+      "durasi_ms": 1879
+    },
+    {
+      "id": "TC-31",
+      "kebutuhan": "NFR-03",
+      "jenis": "Keamanan",
+      "skenario": "Lima kali login gagal untuk sekretaris.rt07, mencoba kata sandi benar 14 menit kemudian, lalu mencoba lagi setelah 15 menit",
+      "harapan": "Login dikunci 15 menit; kata sandi benar ditolak selama terkunci dan diterima setelah masa kunci berakhir",
+      "aktual": "Percobaan ke-5: \"Login dikunci selama 15 menit karena 5 kali gagal. Coba lagi setelah pukul 09:27.\"; menit ke-14 dengan sandi benar: \"Login untuk akun ini dikunci sementara karena 5 kali gagal. Coba lagi setelah pukul 09:27.\"; setelah 15 menit: halaman \"Dasbor\" terbuka",
+      "status": "Lulus",
+      "durasi_ms": 2270
+    },
+    {
+      "id": "TC-32",
+      "kebutuhan": "NFR-03",
+      "jenis": "Keamanan",
+      "skenario": "Ketua RT masuk dan diam 29 menit, lalu mengklik halaman dan diam 31 menit",
+      "harapan": "Sesi masih berlaku pada menit ke-29 dan berakhir setelah 30 menit tidak aktif",
+      "aktual": "Menit ke-29: sesi masih aktif; setelah 31 menit tanpa aktivitas: \"Sesi berakhir karena tidak aktif selama 30 menit. Silakan masuk kembali.\"",
+      "status": "Lulus",
+      "durasi_ms": 1596
+    },
+    {
+      "id": "TC-33",
+      "kebutuhan": "NFR-04",
+      "jenis": "Privasi",
+      "skenario": "Memeriksa setiap sel NIK dan nomor KK pada daftar Data Warga, Data KK, dan antrean verifikasi",
+      "harapan": "Semua nomor pada daftar tersamar dengan pola 9900********0001",
+      "aktual": "142 sel nomor diperiksa; semua tersamar (contoh: 9900********0181)",
+      "status": "Lulus",
+      "durasi_ms": 2207
+    },
+    {
+      "id": "TC-34",
+      "kebutuhan": "NFR-05",
+      "jenis": "Keterlacakan",
+      "skenario": "Menjalankan delapan aksi berurutan: login, tambah KK, ubah warga, catat mutasi, login Ketua, setujui mutasi, login Sekretaris, dan proses pengajuan",
+      "harapan": "Setiap aksi menambah tepat satu baris log, dan log tidak memuat NIK lengkap",
+      "aktual": "Pertambahan log: login +1, tambah KK +1, ubah warga +1, catat mutasi +1, login Ketua +1, setujui mutasi +1, login +1, proses pengajuan +1; log tidak memuat angka 16 digit",
+      "status": "Lulus",
+      "durasi_ms": 5445
+    },
+    {
+      "id": "TC-35",
+      "kebutuhan": "NFR-07",
+      "jenis": "Responsif",
+      "skenario": "Membuka halaman utama setiap peran pada lebar 360, 768, 1024, dan 1366 px di Chromium",
+      "harapan": "Tidak ada gulir horizontal pada semua lebar",
+      "aktual": "60 dari 60 kombinasi halaman dan lebar tanpa gulir horizontal",
+      "status": "Lulus",
+      "durasi_ms": 5599
+    }
+  ]
+}

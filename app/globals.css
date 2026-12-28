@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* Token dari Figma, koleksi "SI Warga / Warna". Palet bawaan Tailwind dimatikan supaya hanya token ini yang bisa dipakai. */
+@theme {
+  --color-*: initial;
+  --color-latar: #f3f5f1;
+  --color-permukaan: #ffffff;
+  --color-permukaan-2: #f8faf7;
+  --color-garis: #d8ded9;
+  --color-garis-kuat: #b9c3bd;
+  --color-teks: #14231f;
+  --color-teks-2: #5b6b66;
+  --color-teks-3: #8a9893;
+  --color-teks-terang: #f2f7f5;
+  --color-teks-terang-2: #a9c7bf;
+  --color-setuju: #1f7a5a;
+  --color-setuju-muda: #dff0e8;
+  --color-hijau-buku: #0f4c44;
+  --color-hijau-buku-tua: #0b3a34;
+  --color-hijau-muda: #e2eeea;
+  --color-jalan: #e4e9e3;
+  --color-tunggu: #b87612;
+  --color-tunggu-muda: #fbefd9;
+  --color-ajuan: #c2502b;
+  --color-ajuan-muda: #f8e3da;
+  --color-tolak: #b3261e;
+  --color-tolak-muda: #f7e1df;
+  --color-nonaktif: #6b7470;
+  --color-nonaktif-muda: #ecefec;
+
+  /* tabel: di bawahnya tabel menjadi kartu. lebar: mulai di sini memakai menu samping. */
+  --breakpoint-*: initial;
+  --breakpoint-tabel: 820px;
+  --breakpoint-lebar: 900px;
+}
+
+@theme inline {
+  --font-sans: var(--fon-jakarta), system-ui, sans-serif;
+  --font-mono: var(--fon-plex-mono), ui-monospace, monospace;
+  --font-cap: var(--fon-barlow), sans-serif;
+}
+
+/* Gaya teks dari Figma. Isi/Normal (14/21) adalah bawaan body. */
+@utility teks-angka-besar {
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 800;
+}
+@utility teks-h1 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+@utility teks-h2 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+}
+@utility teks-h3 {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+@utility teks-tebal {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+}
+@utility teks-kecil {
+  font-size: 12.5px;
+  line-height: 18px;
+}
+@utility teks-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+@utility teks-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+}
+@utility teks-cap {
+  font-family: var(--font-cap);
+  font-size: 13px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility teks-cap-besar {
+  font-family: var(--font-cap);
+  font-size: 30px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Kotak input, pilihan, dan area teks. Garis fokus 2 px digambar ke dalam supaya ukuran kotak tetap. */
+@utility kotak-isian {
+  width: 100%;
+  border: 1px solid var(--color-garis-kuat);
+  border-radius: 8px;
+  background: var(--color-permukaan);
+  padding: 11px 12px;
+  line-height: 21px;
+  &::placeholder {
+    color: var(--color-teks-3);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-hijau-buku);
+    box-shadow: inset 0 0 0 1px var(--color-hijau-buku);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-tolak);
+    box-shadow: inset 0 0 0 1px var(--color-tolak);
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-latar);
+    color: var(--color-teks);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 21px;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Garis ikon tetap 2 px di semua ukuran, seperti komponen ikon di Figma. */
+  .lucide * {
+    vector-effect: non-scaling-stroke;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-hijau-buku);
+    outline-offset: 2px;
+  }
+  .bg-hijau-buku :focus-visible {
+    outline-color: var(--color-teks-terang);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@utility kartu {
+  border: 1px solid var(--color-garis);
+  border-radius: 14px;
+  background: var(--color-permukaan);
+  padding: 18px;
+  @media (min-width: 480px) {
+    padding: 24px;
+  }
+}
+@utility kisi-isian {
+  display: grid;
+  gap: 18px 20px;
+  @container isi (min-width: 560px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@layer components {
+  .tabel {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tabel th {
+    border-bottom: 1px solid var(--color-garis-kuat);
+    background: var(--color-permukaan-2);
+    height: 44px;
+    padding: 6px 16px;
+    text-align: left;
+    color: var(--color-teks-3);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .tabel td {
+    border-bottom: 1px solid var(--color-garis);
+    height: 52px;
+    padding: 8px 16px;
+  }
+  .tabel:last-child tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .tabel th.text-right,
+  .tabel td.kanan {
+    text-align: right;
+  }
+  @container isi (max-width: 1000px) {
+    .tabel th,
+    .tabel td {
+      padding-inline: 6px;
+    }
+    .tabel th:first-child,
+    .tabel td:first-child {
+      padding-left: 14px;
+    }
+    .tabel th:last-child,
+    .tabel td:last-child {
+      padding-right: 14px;
+    }
+  }
+
+  /* Di bawah 820 px setiap baris menjadi kartu "label: nilai". */
+  @media (max-width: 819px) {
+    .tabel,
+    .tabel tbody {
+      display: block;
+    }
+    .tabel thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .tabel tr {
+      display: block;
+      border-bottom: 1px solid var(--color-garis);
+      padding: 12px 16px;
+    }
+    .tabel:last-child tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .tabel td,
+    .tabel td:first-child,
+    .tabel td:last-child {
+      display: grid;
+      height: auto;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      border: 0;
+      padding: 4px 0;
+      text-align: left;
+    }
+    .tabel td::before {
+      content: attr(data-label);
+      color: var(--color-teks-2);
+      font-size: 12.5px;
+    }
+  }
+}
