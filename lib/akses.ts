@@ -4,7 +4,7 @@ import { cache } from "react";
 import type { NamaIkon } from "@/components/kerangka/TautanMenu";
 import { db } from "@/lib/db";
 import type { Peran } from "@/lib/konstanta";
-import { bacaToken, COOKIE_SESI, sisaSesi } from "@/lib/sesi";
+import { bacaToken, COOKIE_SESI, sidikSandi, sisaSesi } from "@/lib/sesi";
 import { sekarang } from "@/lib/waktu";
 
 export interface PenggunaAktif {
@@ -49,7 +49,7 @@ export const MENU: Readonly<Record<Peran, readonly ItemMenu[]>> = {
 
 export const beranda = (peran: Peran): "/kk-saya" | "/dasbor" => (peran === "Warga" ? "/kk-saya" : "/dasbor");
 
-/** Pengguna dari cookie sesi yang sah, belum kedaluwarsa, dan akunnya masih Aktif. */
+/** Pengguna dari cookie sesi yang sah dan belum kedaluwarsa, dengan akun Aktif dan kata sandi yang belum diganti. */
 export const penggunaAktif = cache(async (): Promise<PenggunaAktif | null> => {
   const sesi = await bacaToken((await cookies()).get(COOKIE_SESI)?.value);
   if (!sesi || sisaSesi(sesi, await sekarang()) < 0) return null;
@@ -61,10 +61,11 @@ export const penggunaAktif = cache(async (): Promise<PenggunaAktif | null> => {
       username: true,
       peran: true,
       status_akun: true,
+      password_hash: true,
       warga: { select: { nama_lengkap: true } },
     },
   });
-  if (akun?.status_akun !== "Aktif") return null;
+  if (akun?.status_akun !== "Aktif" || sidikSandi(akun.password_hash) !== sesi.sidik) return null;
   return {
     id_pengguna: akun.id_pengguna,
     id_warga: akun.id_warga,

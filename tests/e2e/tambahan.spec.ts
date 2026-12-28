@@ -93,6 +93,28 @@ test("akun yang dinonaktifkan langsung kehilangan sesinya", async ({ page, db })
   await expect(page.locator("#f-user")).toBeVisible();
 });
 
+test("mengatur ulang kata sandi langsung memutus sesi yang sedang berjalan", async ({ page, browser, context, baseURL }) => {
+  await masukKe(page, "dimas", "/kk-saya");
+  await expect(page.locator("h1")).toHaveText("Data KK Saya");
+
+  const konteksKetua = await browser.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
+  const geser = (await context.cookies()).filter((c) => c.name === "siwarga_uji_geser");
+  await konteksKetua.addCookies(geser);
+  const ketua = await konteksKetua.newPage();
+  await masukKe(ketua, "ketua", "/akun/3/sandi");
+  await ketua.fill("#f-r-pass", "Dimas2027baru");
+  await ketua.click("#b-reset");
+  await expect(ketua.locator(".pesan")).toHaveText("Kata sandi dimas.pratama diatur ulang.");
+  await ketua.goto("/akun"); // sesi Ketua RT sendiri tidak ikut putus
+  await expect(ketua.locator("h1")).toHaveText("Akun pengguna");
+  await konteksKetua.close();
+
+  await page.goto("/kk-saya");
+  await expect(page.locator("#f-user")).toBeVisible();
+  await masuk(page, ["dimas.pratama", "Dimas2027baru"]);
+  await expect(page.locator("h1")).toHaveText("Data KK Saya");
+});
+
 test("tombol data dummy mengembalikan basis data ke kondisi awal", async ({ page, db }) => {
   await db.warga.update({ where: { id_warga: 1 }, data: { nama_lengkap: "Diubah" } });
   await buka(page);

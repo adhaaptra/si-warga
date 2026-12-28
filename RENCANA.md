@@ -34,6 +34,7 @@ Angka laporan Oktober–Desember belum dihitung lewat `rekap()`. Itu dibuktikan 
 | Halaman 403 | `forbidden()` dengan `experimental.authInterrupts` | Cara resmi Next 16 untuk status 403 di dalam kerangka, tetapi masih eksperimental. Versi Next dikunci |
 | Nomor ID baru | `max(id) + 1` di dalam transaksi, seperti `idBaru()` lama | Sama setelah reset, dan aman untuk `id_log` BIGINT serta PostgreSQL |
 | Antrean pengambilan ID (Tahap 7) | Di PostgreSQL, `idBaru()` memakai `pg_advisory_xact_lock` | Tanpa itu, transaksi serentak mengambil ID yang sama: 4 dari 20 berhasil, dengan kunci 20 dari 20 |
+| Isi cookie sesi (setelah Tahap 7) | Selain `id_pengguna` dan `aktif_pada`, ada sidik pendek dari hash kata sandi | Disetujui: mengatur ulang kata sandi langsung memutus sesi lama, tanpa kolom atau tabel baru |
 | Kata kunci pencarian | Disimpan di cookie httpOnly, bukan di URL. Filter, blok, dan halaman tetap di URL | NIK dan nomor KK lengkap tidak masuk riwayat peramban atau log server |
 | Pindah ke PostgreSQL | `lib/db.ts` memilih adapter dari awalan `DATABASE_URL` | Prisma 7 mewajibkan adapter; tanpa ini, mengganti `provider` dan URL tidak cukup. Sudah dicoba di PostgreSQL 18 lokal (Tahap 7), belum di layanan hosting |
 | Batas panjang kolom | `maxlength` di isian, ditambah pesan baru "Maksimal N karakter." di server | PROMPT mewajibkan batas panjang, tetapi `app-lama.js` tidak punya pesannya |
@@ -42,7 +43,7 @@ Angka laporan Oktober–Desember belum dihitung lewat `rekap()`. Itu dibuktikan 
 | Tombol "Desember 2026" di dasbor | Tautan ke laporan bulan berjalan | Sama dengan tombol laporan di dasbor lama |
 | Alamat di luar Blok A–F | Tetap diterima dan tampil di Data KK, tetapi tidak di peta. Peta memberi catatan jumlahnya | Alamat berupa teks bebas di aturan lama |
 | Rute internal `/sesi` | GET membaca sisa waktu tanpa memperpanjang; POST memperpanjang saat ada klik atau ketikan | Menyamai keluar otomatis di prototipe lama. Bukan halaman dan tidak ada di menu |
-| Git | Tidak dibuat kecuali Anda minta | Folder ini belum berupa repositori |
+| Git | Repositori lokal dibuat setelah Tahap 7, atas permintaan Anda | Supaya bisa diunggah ke GitHub |
 | `cacheComponents` dan `partialPrefetching` (Tahap 2) | Dimatikan, padahal bawaan `create-next-app` 16.5 | Kerangka halaman terkirim dengan status 200 sebelum `forbidden()` sempat memberi 403 |
 | Isi URL daftar (Tahap 4) | Saringan dan nomor halaman terakhir diingat di cookie `siwarga_tempat_*`, tanpa data warga | Tombol Kembali tidak membuang saringan, sama seperti prototipe lama |
 | Pencarian KK dan warga di formulir (Tahap 4) | Kotak pilihan buatan sendiri (`PilihCari`), bukan `<select>` | Figma meminta pilihan yang bisa dicari dengan mengetik; bisa dipakai dengan papan ketik |
@@ -208,7 +209,7 @@ Putaran 1 dan 2 sama-sama 35/35. Putaran 2 dijalankan untuk menambah gambar bukt
 - [x] `README.md` sesuai bagian 10 PROMPT, termasuk menyalin `.env.example` dan mengunduh peramban Playwright.
 - [x] Coba langkah README dari salinan folder yang bersih; `npm run build` tanpa galat; tinjauan kode akhir.
 
-Putaran 3 (35/35) dijalankan dengan kode akhir, setelah perbaikan dari tinjauan terakhir.
+Putaran 3 (35/35) dijalankan setelah perbaikan dari tinjauan terakhir. Putaran 4 (35/35) dijalankan setelah sesi diikat ke kata sandi akun, dan memakai kode akhir.
 
 ## 9. Fokus pemeriksaan
 
@@ -224,5 +225,5 @@ Lima hal ini tidak tercakup di 35 kasus uji, tetapi paling mungkin mengganggu pe
 
 ## 10. Batasan yang diketahui
 
-- Tanpa tabel sesi, cookie yang sempat disalin orang lain tetap berlaku sampai 30 menit setelah pengguna keluar. Menonaktifkan akun langsung memutusnya.
+- Tanpa tabel sesi, cookie yang sempat disalin orang lain tetap berlaku setelah pengguna keluar, selama terus dipakai dan tidak menganggur lebih dari 30 menit. Menonaktifkan akun atau mengatur ulang kata sandinya langsung memutusnya.
 - Fon Google diunduh saat aplikasi dibangun, jadi proses itu memerlukan internet.

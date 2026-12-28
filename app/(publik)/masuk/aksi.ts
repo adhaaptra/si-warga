@@ -10,7 +10,7 @@ import { db, type Tx } from "@/lib/db";
 import { HASH_AWAL, isiUlang } from "@/lib/isi-ulang";
 import { LAMA_KUNCI_MS, MAKS_GAGAL_LOGIN, type HasilAksi, type Peran } from "@/lib/konstanta";
 import { catatLog } from "@/lib/log";
-import { buatToken, COOKIE_SESI, opsiCookieSesi } from "@/lib/sesi";
+import { buatToken, COOKIE_SESI, opsiCookieSesi, sidikSandi } from "@/lib/sesi";
 import { jamWib, sekarang } from "@/lib/waktu";
 
 const PESAN_UMUM = "Nama pengguna atau kata sandi salah.";
@@ -71,7 +71,11 @@ export async function masuk(_sebelumnya: HasilAksi, form: FormData): Promise<Has
   const galat = await db.$transaction((tx) => catatPercobaan(tx, akun.id_pengguna, benar, waktu));
   if (galat) return gagal(galat);
 
-  const token = await buatToken({ id_pengguna: akun.id_pengguna, aktif_pada: waktu.getTime() });
+  const token = await buatToken({
+    id_pengguna: akun.id_pengguna,
+    aktif_pada: waktu.getTime(),
+    sidik: sidikSandi(akun.password_hash),
+  });
   (await cookies()).set(COOKIE_SESI, token, opsiCookieSesi(await headers()));
   await hapusCari();
   redirect(beranda(akun.peran as Peran));
